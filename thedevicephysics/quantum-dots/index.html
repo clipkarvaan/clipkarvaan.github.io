@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Quantum dots: why size decides colour �� The Device
+Physics</title>
+  
+  <style>:root{--ink:#1b2333;--dim:#5a6478;--line:#d5dae4;--acc:#2f7fd6;--bg:#fff;--card:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:#0a0e18;color:#eef1f7;padding:14px 20px;font-weight:600;letter-spacing:.2px}
+.top a{color:#eef1f7;text-decoration:none}.top span{color:#ffd166}
+main{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:30px;line-height:1.25;margin:8px 0 6px}
+h2{font-size:23px;margin:40px 0 10px;padding-bottom:6px;border-bottom:3px solid #4fa3ff}
+h3{font-size:18px;margin:26px 0 6px;color:#2f5fa8}
+p{margin:10px 0}
+img{width:100%;height:auto;display:block;margin:18px 0 4px;border-radius:8px}
+em{color:var(--dim)}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+math[display=block]{margin:14px 0;font-size:112%;overflow-x:auto;overflow-y:hidden}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--card)}
+a{color:var(--acc)}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0 12px}
+@media (max-width:560px){body{font-size:16px}h1{font-size:25px}h2{font-size:20px}}
+</style>
+  <meta property="og:title" content="Quantum dots: why size decides colour">
+  <meta property="og:description" content="Full notes with derivations: band gap, particle in a box, the Brus equation, density of states and QLED TVs.">
+  <meta property="og:image" content="https://clipkarvaan.github.io/thedevicephysics/quantum-dots/fig1_bulk_vs_dot.webp">
+  <meta name="description" content="Full notes with derivations: band gap, particle in a box, the Brus equation, density of states and QLED TVs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="top"><a href="../">The Device Physics <span>· notes</span></a></div><main>
+<h1 id="quantum-dots-why-size-decides-colour">Quantum dots: why size
+decides colour</h1>
+<p><em>Notes by <strong>The Device Physics</strong> (<span
+class="citation" data-cites="thedevicephysics">@thedevicephysics</span>)
+· December 2026</em></p>
+<h2 id="the-big-idea">The big idea</h2>
+<p>A quantum dot is a crystal of a semiconductor only a few nanometres
+across, and its colour is set by its size, not by its chemistry. A 2 nm
+cadmium selenide (CdSe) dot glows blue at about 470 nm. A 6.6 nm dot of
+the very same CdSe glows red at about 650 nm. A big piece of CdSe does
+not glow in the visible at all: its band gap is 1.74 eV, which is about
+713 nm, deep red to near infrared.</p>
+<p>The reason is quantum confinement. When the crystal is smaller than
+the natural size of an electron–hole pair in CdSe (the exciton Bohr
+radius, about 5.6 nm), the electron and the hole are squeezed. Squeezing
+a wave raises its energy. So the lowest electron level moves up, the
+highest hole level moves down, and the effective band gap opens. A
+bigger gap means a higher-energy photon, so the light shifts from red to
+blue as the dot shrinks.</p>
+<p>These notes build this up step by step:</p>
+<ol type="1">
+<li>What the band gap is and why light comes out at the gap energy.</li>
+<li>The particle in a box, which shows why energy goes as 1/L².</li>
+<li>The Brus model, which adds the electron, the hole and their Coulomb
+pull inside a sphere.</li>
+<li>How the gap turns into a colour, with measured CdSe numbers.</li>
+<li>Why a dot behaves like an artificial atom (density of states).</li>
+<li>Where quantum dots are used, such as QLED TVs.</li>
+</ol>
+<p><a href="fig1_bulk_vs_dot.webp"><img loading="lazy" src="fig1_bulk_vs_dot.webp" alt="Figure" /></a></p>
+<p><em>Figure 1. Bulk CdSe has continuous bands and a 1.74 eV gap. In a
+dot the levels become separate, and the gap opens as the dot
+shrinks.</em></p>
+<h2 id="background-band-gap-electron-hole-and-light">Background: band
+gap, electron, hole and light</h2>
+<p>In a big semiconductor crystal the allowed electron energies form two
+bands: the valence band (full of electrons) and the conduction band
+(empty). Between them is a forbidden range, the band gap Eg. For bulk
+CdSe at room temperature Eg = 1.74 eV.</p>
+<p>When a photon with energy above Eg is absorbed, an electron jumps
+from the valence band to the conduction band and leaves behind a hole.
+Both quickly relax: the electron drops to the bottom of the conduction
+band, and the hole rises to the top of the valence band. Then the
+electron falls back into the hole and gives out one photon. Its energy
+is close to the smallest energy gap available, so the light colour is
+set by the gap.</p>
+<p>The link between photon energy and wavelength is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mtext mathvariant="normal">eV</mtext><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac><mo>≈</mo><mfrac><mn>1239.84</mn><mrow><mi>λ</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mtext mathvariant="normal">nm</mtext><mo stretchy="true" form="postfix">]</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+E\,[\text{eV}] = \frac{hc}{\lambda} \approx \frac{1239.84}{\lambda\,[\text{nm}]}
+</annotation></semantics></math></p>
+<p>So 1.74 eV gives 713 nm (near infrared), 2.0 eV gives 620 nm
+(orange-red), and 2.6 eV gives 477 nm (blue).</p>
+<p><strong>Effective mass.</strong> Inside a crystal the electron feels
+the periodic pull of all the atoms. Near the band edge this whole effect
+can be packed into one number, the effective mass m*. The electron then
+moves like a free particle with mass m* instead of m0. The wavefunction
+is a fast atomic part (the Bloch function) times a slow, smooth envelope
+F(r). Quantum confinement acts on the envelope only. For CdSe we use me*
+= 0.13 m0 for the electron and mh* = 0.45 m0 for the hole.</p>
+<p><strong>Exciton Bohr radius.</strong> The electron and hole attract
+each other like a hydrogen atom, but inside a material with dielectric
+constant ε = 10.6 and with light effective masses. Their natural
+separation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>B</mi></msub><mo>=</mo><mi>ε</mi><mspace width="0.167em"></mspace><mfrac><msub><mi>m</mi><mn>0</mn></msub><mi>μ</mi></mfrac><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mn>1</mn><mi>μ</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><msubsup><mi>m</mi><mi>e</mi><mo>*</mo></msubsup></mfrac><mo>+</mo><mfrac><mn>1</mn><msubsup><mi>m</mi><mi>h</mi><mo>*</mo></msubsup></mfrac></mrow><annotation encoding="application/x-tex">
+a_B = \varepsilon \, \frac{m_0}{\mu}\, a_0, \qquad \frac{1}{\mu} = \frac{1}{m_e^*} + \frac{1}{m_h^*}
+</annotation></semantics></math></p>
+<p>where a0 = 0.0529 nm is the hydrogen Bohr radius. For CdSe, μ = 0.10
+m0, so aB ≈ 10.6 × 10 × 0.0529 nm ≈ 5.6 nm. A dot with radius smaller
+than this is in the strong confinement regime: the walls, not the
+Coulomb pull, decide the energies.</p>
+<h2 id="particle-in-a-box-why-smaller-means-higher-energy">Particle in a
+box: why smaller means higher energy</h2>
+<p>The confinement energy of a wave trapped in a box of size L grows as
+1/L². Halve the box and the energy goes up four times.</p>
+<h3 id="quick-picture-from-the-uncertainty-principle">Quick picture from
+the uncertainty principle</h3>
+<p>If the electron is held inside a length L, its position spread is
+about L. Its momentum spread is then at least about ħ/L. A particle with
+momentum p has kinetic energy p²/2m*, so it cannot have less than
+roughly:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>∼</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+E \sim \frac{\hbar^2}{2 m^* L^2}
+</annotation></semantics></math></p>
+<p>This energy is not optional. Even in its lowest state the trapped
+electron must keep moving.</p>
+<h3 id="d-box-the-exact-solution">1D box: the exact solution</h3>
+<p>Take an electron with effective mass m* in a box from x = 0 to x = L
+with walls it cannot cross. Inside, the potential is zero, so the
+Schrödinger equation is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup></mrow></mfrac><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>ψ</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>E</mi><mspace width="0.167em"></mspace><mi>ψ</mi></mrow><annotation encoding="application/x-tex">
+-\frac{\hbar^2}{2m^*}\frac{d^2\psi}{dx^2} = E\,\psi
+</annotation></semantics></math></p>
+<p>The general solution is ψ = A sin(kx) + B cos(kx) with k² =
+2m*E/ħ².</p>
+<ol type="1">
+<li>The wall at x = 0 needs ψ(0) = 0, so B = 0.</li>
+<li>The wall at x = L needs sin(kL) = 0, so kL = nπ with n = 1, 2, 3, …
+Only waves with a whole number of half wavelengths fit.</li>
+<li>Normalising gives A = √(2/L).</li>
+</ol>
+<p>So the states and energies are:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>L</mi></mfrac></msqrt><mspace width="0.167em"></mspace><mo>sin</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>ℏ</mi><mn>2</mn></msup><msup><mi>π</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\psi_n(x) = \sqrt{\frac{2}{L}}\,\sin\!\left(\frac{n\pi x}{L}\right), \qquad E_n = \frac{\hbar^2 \pi^2 n^2}{2 m^* L^2}
+</annotation></semantics></math></p>
+<p>The lowest state (n = 1) has one hump. Its energy is never zero, and
+it grows as 1/L². The levels are separate, not a continuous band.</p>
+<p>A handy number: ħ²π² / (2 m0 × (1 nm)²) = 0.376 eV. For an electron
+in CdSe (m* = 0.13 m0) in a 3 nm box, E1 = 0.376 / (0.13 × 9) ≈ 0.32 eV.
+That is a big fraction of the 1.74 eV gap, which is why the colour
+shifts so much.</p>
+<p><a href="fig2_box_levels.webp"><img loading="lazy" src="fig2_box_levels.webp" alt="Figure" /></a></p>
+<p><em>Figure 2. Only whole half-waves fit between the walls. Halving
+the box raises every level four times.</em></p>
+<h3 id="d-sphere-the-dot">3D sphere: the dot</h3>
+<p>A real dot is close to a sphere of radius R. For the lowest state the
+wavefunction depends only on the distance r from the centre. Write ψ(r)
+= u(r)/r. Then the 3D Schrödinger equation for this round (l = 0) state
+becomes the same 1D equation for u:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup></mrow></mfrac><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>d</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>E</mi><mspace width="0.167em"></mspace><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+-\frac{\hbar^2}{2m^*}\frac{d^2u}{dr^2} = E\,u, \qquad u(0) = 0, \quad u(R) = 0
+</annotation></semantics></math></p>
+<p>u(0) = 0 keeps ψ finite at the centre, and u(R) = 0 is the wall. This
+is the 1D box of length R, so u = sin(πr/R) and:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><mi>R</mi></mrow></msqrt></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>r</mi><mi>/</mi><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>r</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><msup><mi>ℏ</mi><mn>2</mn></msup><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\psi_{1s}(r) = \frac{1}{\sqrt{2\pi R}}\,\frac{\sin(\pi r/R)}{r}, \qquad E_{1s} = \frac{\hbar^2 \pi^2}{2 m^* R^2}
+</annotation></semantics></math></p>
+<p>The electron cloud is brightest at the centre of the dot and fades to
+zero at the surface. This is the blue cloud shown in the reel.</p>
+<p><a href="fig3_sphere_ground_state.webp"><img loading="lazy" src="fig3_sphere_ground_state.webp" alt="Figure" /></a></p>
+<p><em>Figure 3. Left: the electron cloud inside the dot, brightest at
+the centre. Right: |ψ|² falls to zero at the surface; r²|ψ|² shows the
+most likely shell is halfway out.</em></p>
+<h2 id="the-brus-model-gap-of-a-dot">The Brus model: gap of a dot</h2>
+<p>The gap of a dot is the bulk gap, plus the confinement energy of the
+electron and of the hole, minus their Coulomb attraction. This is the
+Brus equation (L. E. Brus, 1984).</p>
+<h3 id="step-1-confine-the-electron-and-the-hole">Step 1: confine the
+electron and the hole</h3>
+<p>After absorbing light, the dot holds one electron in the conduction
+band and one hole in the valence band. Each is trapped in the same
+sphere of radius R, each with its own effective mass. From the sphere
+result above:</p>
+<ul>
+<li>The lowest electron level sits above the bulk conduction band edge
+by ħ²π²/(2me*R²).</li>
+<li>The highest hole level sits below the bulk valence band edge by
+ħ²π²/(2mh*R²).</li>
+</ul>
+<p>So the gap between these two levels is:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mtext mathvariant="normal">conf</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mi>g</mi></msub><mo>+</mo><mfrac><mrow><msup><mi>ℏ</mi><mn>2</mn></msup><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><msubsup><mi>m</mi><mi>e</mi><mo>*</mo></msubsup></mfrac><mo>+</mo><mfrac><mn>1</mn><msubsup><mi>m</mi><mi>h</mi><mo>*</mo></msubsup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+E_{\text{conf}}(R) = E_g + \frac{\hbar^2\pi^2}{2R^2}\left(\frac{1}{m_e^*} + \frac{1}{m_h^*}\right)
+</annotation></semantics></math></p>
+<p>The light electron (0.13 m0) gets most of the shift. The heavier hole
+(0.45 m0) moves less.</p>
+<h3 id="step-2-add-the-coulomb-pull-between-them">Step 2: add the
+Coulomb pull between them</h3>
+<p>The electron and hole attract each other, which lowers the energy a
+little. In a small dot the walls dominate, so we treat the Coulomb
+energy as a small correction. We take the average of the Coulomb energy
+over the two ground-state clouds found above (first-order perturbation
+theory):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>C</mi></msub><mo>=</mo><mo>−</mo><mrow><mo stretchy="true" form="prefix">⟨</mo><mfrac><msup><mi>e</mi><mn>2</mn></msup><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><mi>ε</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐫</mi><mi>e</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">⟩</mo></mrow><mo>=</mo><mo>−</mo><mspace width="0.167em"></mspace><mn>1.786</mn><mspace width="0.167em"></mspace><mfrac><msup><mi>e</mi><mn>2</mn></msup><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><mi>ε</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+E_C = -\left\langle \frac{e^2}{4\pi\varepsilon_0\varepsilon\,|\mathbf{r}_e - \mathbf{r}_h|} \right\rangle = -\,1.786\,\frac{e^2}{4\pi\varepsilon_0\varepsilon R}
+</annotation></semantics></math></p>
+<p>The number 1.786 comes from doing this double integral over both
+sin(πr/R)/r clouds. Note the size dependence: the Coulomb term goes as
+1/R, but confinement goes as 1/R². So in small dots confinement always
+wins.</p>
+<h3 id="result-the-brus-equation">Result: the Brus equation</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mtext mathvariant="normal">dot</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mi>g</mi></msub><mo>+</mo><mfrac><mrow><msup><mi>ℏ</mi><mn>2</mn></msup><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><msubsup><mi>m</mi><mi>e</mi><mo>*</mo></msubsup></mfrac><mo>+</mo><mfrac><mn>1</mn><msubsup><mi>m</mi><mi>h</mi><mo>*</mo></msubsup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1.786</mn><mspace width="0.167em"></mspace><mfrac><msup><mi>e</mi><mn>2</mn></msup><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><mi>ε</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+E_{\text{dot}}(R) = E_g + \frac{\hbar^2\pi^2}{2R^2}\left(\frac{1}{m_e^*} + \frac{1}{m_h^*}\right) - 1.786\,\frac{e^2}{4\pi\varepsilon_0\varepsilon R}
+</annotation></semantics></math></p>
+<p>With the CdSe numbers (Eg = 1.74 eV, me* = 0.13 m0, mh* = 0.45 m0, ε
+= 10.6) and R in nm, this becomes simply:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mtext mathvariant="normal">dot</mtext></msub><mo>≈</mo><mn>1.74</mn><mo>+</mo><mfrac><mn>3.73</mn><msup><mi>R</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>0.24</mn><mi>R</mi></mfrac><mspace width="1.0em"></mspace><mtext mathvariant="normal">(eV, R in nm)</mtext></mrow><annotation encoding="application/x-tex">
+E_{\text{dot}} \approx 1.74 + \frac{3.73}{R^2} - \frac{0.24}{R} \quad \text{(eV, R in nm)}
+</annotation></semantics></math></p>
+<h3 id="how-good-is-it">How good is it?</h3>
+<p>The Brus model gets the physics and the trend right, but it
+overshoots for very small dots. The table compares it with the measured
+first absorption peak of CdSe dots (Yu et al., 2003).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Diameter (nm)</th>
+<th>Confinement (eV)</th>
+<th>Coulomb (eV)</th>
+<th>Brus gap (eV)</th>
+<th>Measured gap (eV)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.0</td>
+<td>3.73</td>
+<td>−0.24</td>
+<td>5.23</td>
+<td>2.71</td>
+</tr>
+<tr class="even">
+<td>3.0</td>
+<td>1.66</td>
+<td>−0.16</td>
+<td>3.24</td>
+<td>2.26</td>
+</tr>
+<tr class="odd">
+<td>4.0</td>
+<td>0.93</td>
+<td>−0.12</td>
+<td>2.55</td>
+<td>2.12</td>
+</tr>
+<tr class="even">
+<td>5.0</td>
+<td>0.60</td>
+<td>−0.10</td>
+<td>2.24</td>
+<td>2.04</td>
+</tr>
+<tr class="odd">
+<td>6.6</td>
+<td>0.34</td>
+<td>−0.07</td>
+<td>2.01</td>
+<td>1.95</td>
+</tr>
+</tbody>
+</table>
+<p>For large dots the model is close. For a 2 nm dot it is off by more
+than 2 eV, for three reasons:</p>
+<ol type="1">
+<li><strong>The walls are not infinite.</strong> The real barrier
+(ligands or a shell) is a few eV, so the wave leaks a little outside and
+its energy is lower.</li>
+<li><strong>The bands are not parabolic.</strong> At high energy the
+conduction band bends over, so the effective mass grows and the shift is
+smaller than 1/m*R² predicts.</li>
+<li><strong>A 2 nm dot has only about 150 atoms.</strong> The smooth
+envelope picture starts to break down.</li>
+</ol>
+<p>Better models (finite barriers, k·p band models, atomistic
+tight-binding) fix this. For the colours in the reel we used the
+measured CdSe data, not the Brus model.</p>
+<p><a href="fig4_gap_vs_size.webp"><img loading="lazy" src="fig4_gap_vs_size.webp" alt="Figure" /></a></p>
+<p><em>Figure 4. Measured CdSe gap (coloured by the emitted colour) and
+the Brus model. Both approach the bulk gap for large dots; the model
+overshoots below about 4 nm.</em></p>
+<h2 id="from-gap-to-colour">From gap to colour</h2>
+<p>The emitted colour follows directly from the gap: λ = 1239.84 / E.
+The light comes out a little below the absorption peak (a small Stokes
+shift, about 15 nm for CdSe), so the emission is slightly redder than
+the first absorption peak.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Diameter (nm)</th>
+<th>Absorption peak (nm)</th>
+<th>Emission (nm)</th>
+<th>Emission energy (eV)</th>
+<th>Colour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.0</td>
+<td>457</td>
+<td>472</td>
+<td>2.63</td>
+<td>blue</td>
+</tr>
+<tr class="even">
+<td>2.5</td>
+<td>515</td>
+<td>530</td>
+<td>2.34</td>
+<td>green</td>
+</tr>
+<tr class="odd">
+<td>3.0</td>
+<td>548</td>
+<td>563</td>
+<td>2.20</td>
+<td>yellow-green</td>
+</tr>
+<tr class="even">
+<td>4.0</td>
+<td>585</td>
+<td>600</td>
+<td>2.07</td>
+<td>orange</td>
+</tr>
+<tr class="odd">
+<td>5.0</td>
+<td>609</td>
+<td>624</td>
+<td>1.99</td>
+<td>orange-red</td>
+</tr>
+<tr class="even">
+<td>6.6</td>
+<td>635</td>
+<td>650</td>
+<td>1.91</td>
+<td>red</td>
+</tr>
+<tr class="odd">
+<td>bulk</td>
+<td>713 (band edge)</td>
+<td>about 713</td>
+<td>1.74</td>
+<td>near infrared</td>
+</tr>
+</tbody>
+</table>
+<p>Absorption peaks are from the measured CdSe sizing curve of Yu et
+al. (2003). Emission is taken as absorption peak + 15 nm.</p>
+<p>Two useful points for devices:</p>
+<ul>
+<li><strong>One material covers the whole visible range.</strong> Only
+the growth time in the flask changes, which sets the size.</li>
+<li><strong>The colour is very pure.</strong> A good batch of dots emits
+with a linewidth of only about 20–30 nm, because all dots are nearly the
+same size and each dot has sharp levels (next section).</li>
+</ul>
+<h2 id="density-of-states-a-dot-is-an-artificial-atom">Density of
+states: a dot is an artificial atom</h2>
+<p>Each time we confine the electron in one more direction, its density
+of states (number of allowed states per unit energy) changes shape. In a
+dot, confined in all three directions, the states become sharp separate
+levels, just like an atom.</p>
+<h3 id="bulk-3d-counting-states">Bulk (3D): counting states</h3>
+<p>In a crystal of side L with periodic boundaries, the allowed wave
+vectors sit on a grid with spacing 2π/L in each direction. Each grid
+point holds 2 states (spin up and down). With E = ħ²k²/2m*, the number
+of states with energy below E is the number of grid points inside a
+sphere of radius k:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>⋅</mo><mfrac><mrow><mfrac displaystyle="false"><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>k</mi><mn>3</mn></msup></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>/</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>L</mi><mn>3</mn></msup><mrow><mn>3</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup><mi>E</mi></mrow><msup><mi>ℏ</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">
+N(E) = 2 \cdot \frac{\tfrac{4}{3}\pi k^3}{(2\pi/L)^3} = \frac{L^3}{3\pi^2}\left(\frac{2m^*E}{\hbar^2}\right)^{3/2}
+</annotation></semantics></math></p>
+<p>Taking dN/dE and dividing by the volume L³ gives the bulk density of
+states:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mn>3</mn><mi>D</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>2</mn><msup><mi>m</mi><mo>*</mo></msup></mrow><msup><mi>ℏ</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><msqrt><mrow><mi>E</mi><mo>−</mo><msub><mi>E</mi><mi>c</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+g_{3D}(E) = \frac{1}{2\pi^2}\left(\frac{2m^*}{\hbar^2}\right)^{3/2}\sqrt{E - E_c}
+</annotation></semantics></math></p>
+<h3 id="confining-one-two-and-three-directions">Confining one, two and
+three directions</h3>
+<p>The same counting in fewer free directions gives:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Structure</th>
+<th>Free directions</th>
+<th>Density of states</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bulk</td>
+<td>3</td>
+<td>∝ √(E − Ec)</td>
+<td>smooth rise</td>
+</tr>
+<tr class="even">
+<td>Quantum well</td>
+<td>2</td>
+<td>m*/(πħ²) for each subband</td>
+<td>steps</td>
+</tr>
+<tr class="odd">
+<td>Quantum wire</td>
+<td>1</td>
+<td>∝ 1/√(E − En) for each subband</td>
+<td>sharp spikes with tails</td>
+</tr>
+<tr class="even">
+<td>Quantum dot</td>
+<td>0</td>
+<td>2 δ(E − En) for each level</td>
+<td>separate lines</td>
+</tr>
+</tbody>
+</table>
+<p>In a dot there is nothing left to move freely, so every state sits at
+an exact energy. This is why dots are called artificial atoms, and why
+their light is so pure in colour: all the electrons that recombine come
+from the same level and go to the same level. The size then sets where
+that level sits, which a real atom cannot do.</p>
+<p><a href="fig5_density_of_states.webp"><img loading="lazy" src="fig5_density_of_states.webp" alt="Figure" /></a></p>
+<p><em>Figure 5. Confining more directions turns the smooth bulk density
+of states into steps, spikes, and finally separate atom-like
+lines.</em></p>
+<h2 id="where-quantum-dots-are-used">Where quantum dots are used</h2>
+<p>The best-known use is the QLED TV, where dots turn blue light into
+pure red and pure green.</p>
+<p><strong>QLED TV (colour conversion).</strong> A blue LED backlight
+(InGaN, about 450 nm) shines on a thin film filled with two sizes of
+dots. Blue photons have more energy than both dot gaps, so the dots
+absorb them. Larger dots re-emit red, smaller dots re-emit green, and
+some blue passes straight through. This is photoluminescence: light in,
+light of a different colour out. Because the dot emission lines are
+narrow, the red, green and blue primaries are purer, and the TV can show
+more colours (a wider colour gamut) than with a broad white
+phosphor.</p>
+<p><a href="fig6_qled.webp"><img loading="lazy" src="fig6_qled.webp" alt="Figure" /></a></p>
+<p><em>Figure 6. Big dots turn blue light into red, small dots turn it
+into green, and blue passes where there are no dots.</em></p>
+<p><strong>Real dots have a shell.</strong> A bare dot has many broken
+bonds at its surface, which trap electrons and holes and waste the
+energy as heat. Growing a thin shell of a wider-gap material (for
+example CdSe core with a ZnS shell) keeps the electron and hole inside
+the core and makes the dots bright. Many TVs now use cadmium-free indium
+phosphide (InP) dots, which follow the same size rule.</p>
+<p><strong>Other uses.</strong></p>
+<ul>
+<li><strong>Biological imaging:</strong> dots of different sizes tag
+different cells, all excited by one UV lamp.</li>
+<li><strong>Solar cells and photodetectors:</strong> the absorption edge
+can be tuned by size, for example lead sulfide (PbS) dots for the
+infrared.</li>
+<li><strong>Single-photon sources and qubits:</strong> one dot can emit
+exactly one photon at a time.</li>
+</ul>
+<p>The 2023 Nobel Prize in Chemistry went to Moungi Bawendi, Louis Brus
+and Alexei Ekimov for the discovery and synthesis of quantum dots.</p>
+<h2 id="summary-and-key-formulas">Summary and key formulas</h2>
+<p>Squeeze a semiconductor crystal below its exciton Bohr radius, and
+the gap opens as 1/R². The same CdSe then glows from red to blue just by
+changing its size.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Formula</th>
+<th>CdSe value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Photon energy</td>
+<td>E = 1239.84 / λ (eV, nm)</td>
+<td>1.74 eV bulk = 713 nm</td>
+</tr>
+<tr class="even">
+<td>1D box levels</td>
+<td>En = ħ²π²n² / (2m*L²)</td>
+<td>0.376 eV / (m*/m0 × L² in nm²)</td>
+</tr>
+<tr class="odd">
+<td>Sphere ground level</td>
+<td>E1s = ħ²π² / (2m*R²)</td>
+<td>electron: 2.89 eV / R² (nm)</td>
+</tr>
+<tr class="even">
+<td>Exciton Bohr radius</td>
+<td>aB = ε (m0/μ) a0</td>
+<td>about 5.6 nm</td>
+</tr>
+<tr class="odd">
+<td>Brus gap</td>
+<td>Eg + ħ²π²/(2R²)(1/me* + 1/mh*) − 1.786 e²/(4πε0εR)</td>
+<td>1.74 + 3.73/R² − 0.24/R</td>
+</tr>
+</tbody>
+</table>
+<p>Key points:</p>
+<ol type="1">
+<li>Light comes out at the gap energy, so the gap sets the colour.</li>
+<li>A trapped wave cannot sit still: its lowest energy grows as
+1/size².</li>
+<li>In a dot both the electron and the hole are squeezed, so the gap
+opens from both sides.</li>
+<li>Smaller dot, bigger gap, bluer light.</li>
+<li>Fully confined electrons have sharp atom-like levels, which gives
+pure colours.</li>
+</ol>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>L. E. Brus, “Electron–electron and electron-hole interactions in
+small semiconductor crystallites”, J. Chem. Phys. 80, 4403 (1984). <a
+href="https://doi.org/10.1063/1.447218">doi:10.1063/1.447218</a></li>
+<li>W. W. Yu, L. Qu, W. Guo, X. Peng, “Experimental determination of the
+extinction coefficient of CdTe, CdSe, and CdS nanocrystals”, Chem.
+Mater. 15, 2854 (2003). <a
+href="https://doi.org/10.1021/cm034081k">doi:10.1021/cm034081k</a></li>
+<li><a
+href="https://www.nobelprize.org/prizes/chemistry/2023/summary/">The
+Nobel Prize in Chemistry 2023</a></li>
+</ul>
+<hr />
+<p><em>Watch the reel and more device physics explained visually:
+Instagram and YouTube <strong><span class="citation"
+data-cites="thedevicephysics">@thedevicephysics</span></strong>.</em></p>
+</main>
+</body>
+</html>
